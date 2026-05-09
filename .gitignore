@@ -15,5 +15,5 @@ lua/local/
 # Plugin manager lockfiles — uncomment to ignore once you pick a manager.
 # Most users commit these for reproducibility; remove the comment if you
 # want machine-local plugin versions instead.
-# lazy-lock.json
+lazy-lock.json
 # packer_compiled.lua

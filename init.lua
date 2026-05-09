@@ -9,3 +9,6 @@
 -- pick up the correct leader. Keep these at the very top.
 vim.g.mapleader = ' '
 vim.g.maplocalleader = ' '
+
+require("nicola.settings")
+require("nicola.lazy")
