@@ -5,6 +5,9 @@ Thumbs.db
 *.swo
 *~
 
+# VS Code workspace + extensions (Code Counter writes reports here automatically)
+.vscode/
+
 # Local-only overrides (per-machine secrets, host-specific tweaks)
 local.lua
 lua/local/
