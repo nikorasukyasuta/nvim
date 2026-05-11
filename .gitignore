@@ -17,3 +17,5 @@ lua/local/
 # want machine-local plugin versions instead.
 lazy-lock.json
 # packer_compiled.lua
+.remember
+.claude

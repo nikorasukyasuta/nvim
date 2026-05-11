@@ -12,3 +12,17 @@ vim.g.maplocalleader = ' '
 
 require("nicola.settings")
 require("nicola.lazy")
+require("nicola.keymaps")
+require("nicola.tools")
+
+-- Regenerate helptags for this config's own doc/ on startup so
+-- `:help nicola` / `:help nicola-keymaps` etc. always resolve.
+vim.api.nvim_create_autocmd("VimEnter", {
+    once = true,
+    callback = function()
+        local doc = vim.fn.stdpath("config") .. "/doc"
+        if vim.fn.isdirectory(doc) == 1 then
+            pcall(vim.cmd, "silent! helptags " .. vim.fn.fnameescape(doc))
+        end
+    end,
+})

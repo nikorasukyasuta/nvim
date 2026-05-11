@@ -16,9 +16,10 @@ return {
                 "eslint",
                 "html",
                 "jsonls",
-                "tsserver",
+                "ts_ls",       -- formerly "tsserver"
                 "pyright",
                 "tailwindcss",
+                "lua_ls",      -- for editing this nvim config itself
             },
         })
 

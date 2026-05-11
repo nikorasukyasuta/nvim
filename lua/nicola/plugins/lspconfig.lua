@@ -1,4 +1,13 @@
--- LSP configuration for Neovim, setting up language servers and their capabilities, as well as formatting on save for supported languages.
+-- LSP configuration. Mason installs the servers (see plugins/mason.lua);
+-- this file wires them into nvim-lspconfig with the cmp-nvim-lsp
+-- completion capabilities.
+--
+-- Buffer-local LSP keymaps are defined via the `LspAttach` autocmd in
+-- lua/nicola/keymaps.lua so every server gets them automatically.
+--
+-- Format-on-save is owned by conform.nvim (plugins/formatter.lua) with
+-- `lsp_fallback = true`, so we intentionally do NOT register a second
+-- `BufWritePre` formatter here.
 
 return {
     "neovim/nvim-lspconfig",
@@ -8,74 +17,54 @@ return {
         { "folke/neodev.nvim", opts = {} },
     },
     config = function()
-        local nvim_lsp = require("lspconfig")
-        local mason_lspconfig = require("mason-lspconfig")
+        require("neodev").setup({})
 
-        local protocol = require("vim.lsp.protocol")
-
-        local on_attach = function(client, bufnr)
-            -- format on save
-            if client.server_capabilities.documentFormattingProvider then
-                vim.api.nvim_create_autocmd("BufWritePre", {
-                    group = vim.api.nvim_create_augroup("Format", { clear = true }),
-                    buffer = bufnr,
-                    callback = function()
-                        vim.lsp.buf.format()
-                    end,
-                })
-            end
-        end
-
+        local lspconfig    = require("lspconfig")
         local capabilities = require("cmp_nvim_lsp").default_capabilities()
 
-        mason_lspconfig.setup_handlers({
-            function(server)
-                nvim_lsp[server].setup({
-                    capabilities = capabilities,
-                })
-            end,
-            ["tsserver"] = function()
-                nvim_lsp["tsserver"].setup({
-                    on_attach = on_attach,
-                    capabilities = capabilities,
-                })
-            end,
-            ["cssls"] = function()
-                nvim_lsp["cssls"].setup({
-                    on_attach = on_attach,
-                    capabilities = capabilities,
-                })
-            end,
-            ["tailwindcss"] = function()
-                nvim_lsp["tailwindcss"].setup({
-                    on_attach = on_attach,
-                    capabilities = capabilities,
-                })
-            end,
-            ["html"] = function()
-                nvim_lsp["html"].setup({
-                    on_attach = on_attach,
-                    capabilities = capabilities,
-                })
-            end,
-            ["jsonls"] = function()
-                nvim_lsp["jsonls"].setup({
-                    on_attach = on_attach,
-                    capabilities = capabilities,
-                })
-            end,
-            ["eslint"] = function()
-                nvim_lsp["eslint"].setup({
-                    on_attach = on_attach,
-                    capabilities = capabilities,
-                })
-            end,
-            ["pyright"] = function()
-                nvim_lsp["pyright"].setup({
-                    on_attach = on_attach,
-                    capabilities = capabilities,
-                })
-            end,
+        -- Pretty diagnostic signs.
+        local signs = { Error = " ", Warn = " ", Hint = " ", Info = " " }
+        for type, icon in pairs(signs) do
+            local hl = "DiagnosticSign" .. type
+            vim.fn.sign_define(hl, { text = icon, texthl = hl, numhl = hl })
+        end
+        vim.diagnostic.config({
+            virtual_text = { spacing = 2, prefix = "●" },
+            severity_sort = true,
+            float = { border = "rounded", source = "if_many" },
+            update_in_insert = false,
         })
+
+        -- Servers we want configured. Keep this list in sync with
+        -- `ensure_installed` in plugins/mason.lua. Add per-server
+        -- overrides to the `server_opts` table below.
+        local servers = {
+            "ts_ls", "cssls", "tailwindcss", "html",
+            "jsonls", "eslint", "pyright", "lua_ls",
+        }
+
+        local server_opts = {
+            lua_ls = {
+                settings = {
+                    Lua = {
+                        diagnostics = { globals = { "vim" } },
+                        workspace   = { checkThirdParty = false },
+                        telemetry   = { enable = false },
+                    },
+                },
+            },
+            -- Add per-server overrides here, e.g.:
+            -- pyright = { settings = { python = { analysis = { typeCheckingMode = "basic" } } } },
+        }
+
+        for _, name in ipairs(servers) do
+            local opts = vim.tbl_deep_extend("force",
+                { capabilities = capabilities },
+                server_opts[name] or {}
+            )
+            if lspconfig[name] then
+                lspconfig[name].setup(opts)
+            end
+        end
     end,
 }

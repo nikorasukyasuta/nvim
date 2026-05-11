@@ -1,0 +1,399 @@
+*nicola.txt*  Cheat sheet for Nicola's Neovim configuration
+
+==============================================================================
+CONTENTS                                                              *nicola*
+
+    1. Overview .................................. |nicola-overview|
+    2. Editor basics ............................. |nicola-basics|
+    3. Windows & splits .......................... |nicola-windows|
+    4. Buffers ................................... |nicola-buffers|
+    5. File tree (neo-tree) ...................... |nicola-tree|
+    6. Telescope (fuzzy find) .................... |nicola-telescope|
+    7. LSP ....................................... |nicola-lsp|
+    8. Diagnostics ............................... |nicola-diagnostics|
+    9. Completion ................................ |nicola-completion|
+   10. AI (local Ollama) ......................... |nicola-ai|
+   11. Git ....................................... |nicola-git|
+   12. Tests (neotest) ........................... |nicola-tests|
+   13. Terminal (toggleterm) ..................... |nicola-terminal|
+   14. Harpoon .................................. |nicola-harpoon|
+   15. Trouble .................................. |nicola-trouble|
+   16. Comments ................................. |nicola-comments|
+   17. Surround ................................. |nicola-surround|
+   18. TODO comments ............................ |nicola-todos|
+   19. Treesitter selection ..................... |nicola-treesitter|
+   20. Custom commands .......................... |nicola-commands|
+   21. Nicola tools (custom plugins) ............ |nicola-tools|
+   22. Where to look next ....................... |nicola-docs|
+
+==============================================================================
+1. OVERVIEW                                                  *nicola-overview*
+
+<leader> and <localleader> are both <Space>.
+
+Modes used below:
+    n  normal       i  insert       v  visual
+    x  visual-block t  terminal     s  select
+
+For each keymap, the full description (matching what which-key shows) is in
+the table.  When in doubt, just press <leader> and the popup will list every
+group you can drill into.
+
+For the long-form prose version of any section, see |nicola-docs| for a link
+into ~/.config/nvim/docs/.
+
+==============================================================================
+2. EDITOR BASICS                                               *nicola-basics*
+
+    <Esc>           n    Clear search highlight
+    <leader>w       n    Save file
+    <leader>q       n    Close window
+    <leader>Q       n    Quit all (force)
+    j / k           n,x  Up/down — respects wrapped lines
+    <C-d>           n    Half-page down, recenter
+    <C-u>           n    Half-page up, recenter
+    n / N           n    Next/prev search match, recenter
+    <  / >          v    Indent left/right, keep selection
+    J / K           v    Move highlighted lines down/up
+    <leader>p       x    Paste without clobbering yank register
+
+==============================================================================
+3. WINDOWS & SPLITS                                           *nicola-windows*
+
+    <C-h> <C-j>
+    <C-k> <C-l>     n    Move to window left/down/up/right
+    <leader>sv      n    Split vertically
+    <leader>sh      n    Split horizontally
+    <leader>se      n    Equalize window sizes
+    <leader>sx      n    Close current split
+    <C-Up>          n    Resize height +2
+    <C-Down>        n    Resize height -2
+    <C-Left>        n    Resize width -2
+    <C-Right>       n    Resize width +2
+
+==============================================================================
+4. BUFFERS                                                    *nicola-buffers*
+
+    <S-l>           n    Next buffer
+    <S-h>           n    Previous buffer
+    <leader>bd      n    Delete current buffer
+    <leader>bo      n    Close all other buffers
+
+The bufferline at the top shows open buffers; left-click to switch.
+
+==============================================================================
+5. FILE TREE (neo-tree)                                          *nicola-tree*
+
+    <leader>e       n    Toggle tree
+    <leader>o       n    Focus tree
+
+Inside the tree:
+    l / <CR>             Open file / expand dir
+    h                    Close node
+    P                    Preview in floating window
+    Y                    Copy path to clipboard
+    a                    Add file (suffix `/` for a dir)
+    d                    Delete
+    r                    Rename
+    c / m                Copy / Move
+    H                    Toggle hidden files
+    R                    Refresh
+    ?                    Show all keys
+
+==============================================================================
+6. TELESCOPE (fuzzy find)                                   *nicola-telescope*
+
+    <leader>ff      n    Find files in cwd
+    <leader>fg      n    Live grep
+    <leader>fb      n    Open buffers
+    <leader>fs      n    Git status (changed files)
+    <leader>fc      n    Git commits
+
+Inside any picker:
+    <C-n> / <C-p>        Next / prev
+    <CR>                 Open in current window
+    <C-x>                Open in horizontal split
+    <C-v>                Open in vertical split
+    <C-t>                Open in new tab
+    <C-q>                Send all matches to quickfix
+    <C-/>                Show all picker keymaps
+
+In live grep:  `pattern -- *.ts`  scopes to TypeScript files.
+
+==============================================================================
+7. LSP                                                            *nicola-lsp*
+
+Active when a server has attached to the buffer.
+
+    gd              n    Go to definition
+    gD              n    Go to declaration
+    gr              n    References (telescope picker)
+    gi              n    Implementation
+    gt              n    Type definition
+    K               n    Hover docs (K again to enter float; q to close)
+    <leader>rn      n    Rename symbol (project-wide)
+    <leader>ca      n,v  Code action
+    <leader>cs      n    Signature help
+
+==============================================================================
+8. DIAGNOSTICS                                            *nicola-diagnostics*
+
+    ]d              n    Next diagnostic
+    [d              n    Previous diagnostic
+    <leader>dl      n    Line diagnostic (float)
+    <leader>dq      n    Send diagnostics to location list
+
+See |nicola-trouble| for the prettier panel view.
+
+==============================================================================
+9. COMPLETION                                              *nicola-completion*
+
+When the popup is visible:
+
+    <Tab>           i,s  Next item, OR jump snippet stop, OR complete
+    <S-Tab>         i,s  Prev item, OR jump snippet stop backward
+    <CR>            i    Confirm selected item
+    <C-Space>       i    Force-open the menu
+    <C-b>           i    Scroll docs window up
+    <C-f>           i    Scroll docs window down
+    <C-e>           i    Abort completion
+
+Tags in the menu:
+    [LSP]  language server   [Snip]  LuaSnip snippet
+    [Buf]  buffer words      [Path]  filesystem path
+
+==============================================================================
+10. AI (local Ollama)                                              *nicola-ai*
+
+Inline ghost-text suggestions appear as you type (after ~250ms pause).
+
+    <C-y>           i    Accept ghost-text suggestion
+    <C-]>           i    Dismiss ghost-text suggestion
+    <C-g>           i    Force-request a suggestion at cursor
+    <leader>at      n    Toggle auto-suggest on/off
+
+Chat / refactor via gen.nvim:
+
+    <leader>ag      n,v  :Gen — pick a prompt from menu
+    <leader>aa      v    Ask about selection
+    <leader>ar      v    Review selected code
+    <leader>ax      v    Refactor / enhance selection
+    <leader>ac      n    Open chat
+
+Requires `ollama serve` running on localhost:11434 with the configured
+models pulled.  See docs/setup.md and docs/workflows/ai.md.
+
+==============================================================================
+11. GIT                                                           *nicola-git*
+
+    <leader>gg      n    Open LazyGit (full-screen)
+    <leader>gG      n    LazyGit via toggleterm float
+    <leader>fs      n    Telescope: git status
+    <leader>fc      n    Telescope: git commits
+
+Gitsigns gutter (no default keymaps; commands):
+
+    :Gitsigns next_hunk / prev_hunk
+    :Gitsigns preview_hunk
+    :Gitsigns stage_hunk / undo_stage_hunk / reset_hunk
+    :Gitsigns blame_line / toggle_current_line_blame
+    :Gitsigns diffthis
+
+==============================================================================
+12. TESTS (neotest)                                             *nicola-tests*
+
+    <leader>tt      n    Run nearest test
+    <leader>tf      n    Run all tests in current file
+    <leader>td      n    Debug nearest test (needs nvim-dap)
+    <leader>tl      n    Re-run last
+    <leader>ts      n    Toggle summary panel
+    <leader>to      n    Output (float)
+    <leader>tO      n    Output panel (split)
+    <leader>tx      n    Stop current run
+
+Inside summary panel:
+    r run    d debug    o output   e expand-all   m mark   R run-marked
+    J next-failed       K prev-failed   w watch   i jump-to-source   u stop
+
+==============================================================================
+13. TERMINAL (toggleterm)                                    *nicola-terminal*
+
+    <C-\>           n,i,t Toggle floating terminal
+    <leader>\f      n    Floating terminal (alias)
+    <leader>\h      n    Horizontal split terminal
+    <leader>\v      n    Vertical split terminal
+    <leader>\n      n    Dedicated node REPL
+    <leader>\p      n    Dedicated python3 REPL
+
+Inside a terminal buffer:
+    <Esc>           t    Leave terminal-insert mode
+    <C-h><C-j>
+    <C-k><C-l>      t    Move to adjacent window
+    i / a                Re-enter terminal-insert
+
+==============================================================================
+14. HARPOON                                                   *nicola-harpoon*
+
+    <leader>ha      n    Add current file to harpoon
+    <leader>hh      n    Open quick-menu
+    <leader>1       n    Jump to slot 1
+    <leader>2       n    Jump to slot 2
+    <leader>3       n    Jump to slot 3
+    <leader>4       n    Jump to slot 4
+
+==============================================================================
+15. TROUBLE                                                   *nicola-trouble*
+
+    <leader>xx      n    Workspace diagnostics
+    <leader>xX      n    Current-buffer diagnostics
+    <leader>xs      n    Symbols (right panel)
+    <leader>xl      n    LSP references (right panel)
+    <leader>xq      n    Quickfix list
+    <leader>xt      n    TODO comments (telescope)
+
+Inside trouble panel:
+    <CR>                 Jump
+    q                    Close
+    r                    Refresh
+    o                    Open + close
+    <Tab>                Fold / unfold
+    ?                    Help
+
+==============================================================================
+16. COMMENTS                                                 *nicola-comments*
+
+    gcc             n    Toggle current line
+    gc{motion}      n    Toggle motion (e.g. `gcap` = paragraph)
+    gc              v    Toggle selection
+    gbc             n    Block-style comment line
+
+JSX / Vue / Astro use the right comment style via treesitter context.
+
+==============================================================================
+17. SURROUND                                                 *nicola-surround*
+
+Add / change / delete the surrounding pair.
+
+    ys{motion}{c}   n    Surround motion with char  (ysiw" → "word")
+    yss{c}          n    Surround entire line
+    ds{c}           n    Delete surrounding char
+    cs{old}{new}    n    Change surrounding pair    (cs"' → "..." → '...')
+    S{c}            v    Surround selection
+    cst{tag}        n    Change surrounding HTML/JSX tag
+
+==============================================================================
+18. TODO COMMENTS                                               *nicola-todos*
+
+    ]t              n    Next TODO comment
+    [t              n    Previous TODO comment
+    <leader>xt      n    TODOs in telescope
+
+Also: |:TodoTrouble|, |:TodoTelescope|.
+
+==============================================================================
+19. TREESITTER SELECTION                                   *nicola-treesitter*
+
+    <C-space>       n,x  Start / grow selection to next AST node
+    <BS>            x    Shrink selection one node
+
+==============================================================================
+20. CUSTOM COMMANDS                                          *nicola-commands*
+
+These ship with this config (not built-in).
+
+    :LLMToggleAutoSuggest    Toggle AI auto-suggestions
+    :LLMSuggestion           Manually request an AI suggestion
+    :Gen [Prompt]            Run an AI prompt (menu if no arg)
+    :ToggleTerm              Toggle a terminal window
+    :TermExec cmd=...        Run a command in a terminal
+    :Neotest summary         Open neotest panel
+    :Trouble [mode]          Open trouble panel
+    :LazyGit                 Open lazygit
+    :Mason                   Mason package manager UI
+    :Lazy                    Plugin manager UI
+    :ConformInfo             Show formatters for the current buffer
+
+==============================================================================
+21. NICOLA TOOLS (custom plugins)                              *nicola-tools*
+
+Four internal plugins ship with this config (under lua/nicola/tools/).
+
+Cheatsheet ──────────────────────────────────────────────|nicola-tool-cheats|
+
+    :NicolaCheats        Toggle floating window listing every keymap,
+                         grouped by <leader> namespace. Filter with `/`,
+                         clear with `c`, refresh with `r`, close with `q`.
+    <leader>?       n    Toggle cheatsheet.
+
+Config navigator ───────────────────────────────────────────|nicola-tool-nav|
+
+    :NicolaEdit          Telescope picker over every file in this config
+                         (lua/, docs/, doc/). Caption per file from the
+                         first comment / heading.
+    :NicolaReload        Reload the Lua module of the current buffer.
+    <leader>nc      n    Open navigator.
+    <leader>nr      n    Reload current module.
+
+    Inside the picker:
+        <CR>             Open file
+        <C-r>            Reload Lua module under cursor
+        <C-d>            Jump to sibling doc (lua/X.lua → docs/X.md)
+
+Scratchpad ─────────────────────────────────────────────|nicola-tool-scratch|
+
+    Per-project floating markdown buffer. Backing file at
+    ~/.local/share/nvim/scratch/<hash>.md, auto-saved on BufLeave /
+    FocusLost / VimLeavePre.
+
+    :NicolaScratch       Toggle scratchpad for current cwd.
+    :NicolaScratchList   Telescope picker of all scratchpads.
+    <leader>ns      n    Toggle scratchpad.
+    <leader>nS      n    List scratchpads.
+
+AI log ───────────────────────────────────────────────────|nicola-tool-ailog|
+
+    Records every :Gen invocation (filename, filetype, selected code) to
+    ~/.local/share/nvim/ai-log/<project>/<date>.md. The model's response
+    is not stored — for "what did I ask, when" retrospect.
+
+    :NicolaAILog         Open today's log for the current project.
+    :NicolaAILogList     Telescope picker over all logs.
+    :NicolaAISearch q    Grep across all logs.
+    :NicolaAINote text   Append a free-form note to today's log.
+
+    <leader>nl      n    Open today's log.
+    <leader>nL      n    List all logs.
+    <leader>ng      n    Search logs.
+    <leader>nn      n    Add a note.
+
+==============================================================================
+22. WHERE TO LOOK NEXT                                           *nicola-docs*
+
+Long-form documentation lives in ~/.config/nvim/docs/.  Pick by topic:
+
+    docs/README.md             Index of all docs
+    docs/overview.md           Mental model of the config
+    docs/keymaps.md            Markdown version of this file
+    docs/setup.md              First-time bootstrap
+    docs/plugins.md            Per-plugin reference
+    docs/troubleshooting.md    Symptom -> fix
+    docs/contributing.md       Plugin conventions
+
+    docs/workflows/coding.md
+    docs/workflows/navigation.md
+    docs/workflows/ai.md
+    docs/workflows/git.md
+    docs/workflows/testing.md
+    docs/workflows/terminal.md
+    docs/workflows/refactoring.md
+    docs/workflows/search-replace.md
+    docs/workflows/debugging-the-editor.md
+
+    docs/languages/{typescript,javascript,lua,go,rust,c,zig}.md
+
+To regenerate this help file's tags after editing:
+                                                                  *:NicolaHelp*
+    :helptags ALL                  rebuild all helptags on the runtime path
+    :helptags ~/.config/nvim/doc   only this file
+
+vim:tw=78:ts=8:noet:ft=help:norl:
