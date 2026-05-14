@@ -2,10 +2,10 @@
 
 ## What's already wired
 
-| Piece | Provider |
-|---|---|
-| Treesitter | `go` |
-| Tests | neotest + `neotest-go` |
+| Piece      | Provider               |
+| ---------- | ---------------------- |
+| Treesitter | `go`                   |
+| Tests      | neotest + `neotest-go` |
 
 LSP, formatter, and import-organization are **not** yet enabled.
 
@@ -152,11 +152,11 @@ gopls = { settings = { gopls = { buildFlags = { "-tags=integration" } } } }
 
 ## Recommended extras
 
-| Plugin | Why |
-|---|---|
-| `ray-x/go.nvim` | Massive grab-bag: `:GoFillStruct`, `:GoTagAdd`, `:GoImpl`, debugger integration, code lens. |
-| `leoluz/nvim-dap-go` | Step debugging via delve. |
-| `olexsmir/gopher.nvim` | Lighter alternative to go.nvim. |
+| Plugin                 | Why                                                                                         |
+| ---------------------- | ------------------------------------------------------------------------------------------- |
+| `ray-x/go.nvim`        | Massive grab-bag: `:GoFillStruct`, `:GoTagAdd`, `:GoImpl`, debugger integration, code lens. |
+| `leoluz/nvim-dap-go`   | Step debugging via delve.                                                                   |
+| `olexsmir/gopher.nvim` | Lighter alternative to go.nvim.                                                             |
 
 ## Gotchas
 
@@ -165,7 +165,7 @@ gopls = { settings = { gopls = { buildFlags = { "-tags=integration" } } } }
   when buffers close.
 - **"build constraints exclude all files"** → wrong build tag or
   `GOOS`/`GOARCH`. `:lua print(vim.env.GOOS)` to check.
-- **Imports get *removed* on save** → that's `goimports` doing its
+- **Imports get _removed_ on save** → that's `goimports` doing its
   job. Make sure you actually used the package.
 - **Generics confuse some tooling** — gopls handles them, but older
   linters may not. Pin `golangci-lint` to a recent version.

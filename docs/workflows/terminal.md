@@ -6,15 +6,15 @@ python).
 
 ## Summon
 
-| Key | Mode | What you get |
-|---|---|---|
-| `<C-\>` | n / i / t | Toggle floating terminal (the default driver) |
-| `<leader>\f` | n | Floating terminal (alias) |
-| `<leader>\h` | n | Horizontal split below |
-| `<leader>\v` | n | Vertical split on the right (~40% width) |
-| `<leader>\n` | n | Dedicated `node` REPL |
-| `<leader>\p` | n | Dedicated `python3` REPL |
-| `<leader>gG` | n | `lazygit` in a float (separate from `<leader>gg`) |
+| Key          | Mode      | What you get                                      |
+| ------------ | --------- | ------------------------------------------------- |
+| `<C-\>`      | n / i / t | Toggle floating terminal (the default driver)     |
+| `<leader>\f` | n         | Floating terminal (alias)                         |
+| `<leader>\h` | n         | Horizontal split below                            |
+| `<leader>\v` | n         | Vertical split on the right (~40% width)          |
+| `<leader>\n` | n         | Dedicated `node` REPL                             |
+| `<leader>\p` | n         | Dedicated `python3` REPL                          |
+| `<leader>gG` | n         | `lazygit` in a float (separate from `<leader>gg`) |
 
 `<C-\>` is the **same** keystroke regardless of how you opened the
 terminal — toggle out without thinking.
@@ -25,13 +25,13 @@ A `:terminal` buffer is in "terminal-insert" mode by default —
 keystrokes pass through to the shell. To do vim things (scroll,
 copy, jump), step out:
 
-| Key | Action |
-|---|---|
-| `<Esc>` | Leave terminal-insert mode (back to normal-mode-in-terminal) |
-| `<C-h/j/k/l>` | Move to adjacent window (terminal-mode) |
-| `i` / `a` | Re-enter terminal-insert |
-| `gg` / `G` | Scroll to top / bottom of buffer |
-| `y` after visual select | Copy output as usual |
+| Key                     | Action                                                       |
+| ----------------------- | ------------------------------------------------------------ |
+| `<Esc>`                 | Leave terminal-insert mode (back to normal-mode-in-terminal) |
+| `<C-h/j/k/l>`           | Move to adjacent window (terminal-mode)                      |
+| `i` / `a`               | Re-enter terminal-insert                                     |
+| `gg` / `G`              | Scroll to top / bottom of buffer                             |
+| `y` after visual select | Copy output as usual                                         |
 
 The terminal buffer **persists** while open even when toggled away —
 your shell history and state are preserved.
@@ -98,14 +98,14 @@ map("v", "<leader>cl", "<cmd>ToggleTermSendVisualSelection<CR>",
 
 ## When to use this vs `:!`
 
-| Want | Use |
-|---|---|
-| One quick shell command, throwaway output | `:!ls -la` |
-| Iterative shell session | `<C-\>` |
-| Long-running process (server, watcher) | `<leader>\h` (horizontal split, kept visible) |
-| Language REPL | `<leader>\n` / `<leader>\p` |
-| Git stuff | `<leader>gg` (lazygit, not a raw shell) |
-| Test output | `<leader>tO` (neotest panel — not a shell) |
+| Want                                      | Use                                           |
+| ----------------------------------------- | --------------------------------------------- |
+| One quick shell command, throwaway output | `:!ls -la`                                    |
+| Iterative shell session                   | `<C-\>`                                       |
+| Long-running process (server, watcher)    | `<leader>\h` (horizontal split, kept visible) |
+| Language REPL                             | `<leader>\n` / `<leader>\p`                   |
+| Git stuff                                 | `<leader>gg` (lazygit, not a raw shell)       |
+| Test output                               | `<leader>tO` (neotest panel — not a shell)    |
 
 ## Configuration knobs
 
@@ -129,7 +129,7 @@ shading_factor  = 2,
 
 ## Common gotchas
 
-- **Mouse scrolling moves the *file* cursor**, not the terminal
+- **Mouse scrolling moves the _file_ cursor**, not the terminal
   scrollback. `<Esc>` first, then scroll.
 - **Slow startup of dedicated REPLs** the first time only — node/python
   loads happen on demand.

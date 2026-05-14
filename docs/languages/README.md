@@ -5,17 +5,17 @@ install/add, and the idiomatic workflow once everything's in place.
 
 ## Current status
 
-| Language | LSP wired | Treesitter | Formatter | Tests adapter | Status |
-|---|---|---|---|---|---|
-| [TypeScript](typescript.md) | `ts_ls` ✓ | `typescript`, `tsx` ✓ | `prettier` ✓ | `jest` ✓ | **Ready** |
-| [JavaScript](javascript.md) | `ts_ls`, `eslint` ✓ | `javascript` ✓ | `prettier`, `eslint_d` ✓ | `jest` ✓ | **Ready** |
-| [Lua](lua.md) | `lua_ls` ✓ | `lua` ✓ | `stylua` ✓ | — | **Ready** |
-| [Go](go.md) | — | `go` ✓ | — | `neotest-go` ✓ | Add `gopls`, `gofumpt` |
-| [Rust](rust.md) | — | `rust` ✓ | — | `neotest-rust` ✓ | Add `rust-analyzer`, `rustfmt` |
-| [C](c.md) | — | `c` ✓ | — | — | Add `clangd`, `clang-format` |
-| [Zig](zig.md) | — | — | — | — | Add `zls`, `zigfmt`, treesitter `zig` |
+| Language                    | LSP wired           | Treesitter            | Formatter                | Tests adapter    | Status                                |
+| --------------------------- | ------------------- | --------------------- | ------------------------ | ---------------- | ------------------------------------- |
+| [TypeScript](typescript.md) | `ts_ls` ✓           | `typescript`, `tsx` ✓ | `prettier` ✓             | `jest` ✓         | **Ready**                             |
+| [JavaScript](javascript.md) | `ts_ls`, `eslint` ✓ | `javascript` ✓        | `prettier`, `eslint_d` ✓ | `jest` ✓         | **Ready**                             |
+| [Lua](lua.md)               | `lua_ls` ✓          | `lua` ✓               | `stylua` ✓               | —                | **Ready**                             |
+| [Go](go.md)                 | —                   | `go` ✓                | —                        | `neotest-go` ✓   | Add `gopls`, `gofumpt`                |
+| [Rust](rust.md)             | —                   | `rust` ✓              | —                        | `neotest-rust` ✓ | Add `rust-analyzer`, `rustfmt`        |
+| [C](c.md)                   | —                   | `c` ✓                 | —                        | —                | Add `clangd`, `clang-format`          |
+| [Zig](zig.md)               | —                   | —                     | —                        | —                | Add `zls`, `zigfmt`, treesitter `zig` |
 
-"Ready" means you can open a file of that type *right now* and get
+"Ready" means you can open a file of that type _right now_ and get
 completion, navigation, format-on-save. The others need the snippets
 described in each guide pasted into `mason.lua`, `lspconfig.lua`,
 `formatter.lua`, `treesitter.lua`.
@@ -27,6 +27,7 @@ just fill in the details:
 
 1. **Mason** — install the LSP and formatter binaries.
    Edit `lua/nicola/plugins/mason.lua`:
+
    ```lua
    ensure_installed = { ..., "<server-name>" },         -- in mason-lspconfig setup
    -- and
@@ -35,13 +36,16 @@ just fill in the details:
 
 2. **lspconfig** — wire the server.
    Edit `lua/nicola/plugins/lspconfig.lua`:
+
    ```lua
    local servers = { ..., "<server-name>" }
    ```
+
    Add a `server_opts.<name> = {...}` entry only if you need overrides.
 
 3. **conform** — register the formatter.
    Edit `lua/nicola/plugins/formatter.lua`:
+
    ```lua
    formatters_by_ft = {
        ...,
@@ -51,6 +55,7 @@ just fill in the details:
 
 4. **treesitter** — add the parser (usually already on the list).
    Edit `lua/nicola/plugins/treesitter.lua`:
+
    ```lua
    ensure_installed = { ..., "<lang>" },
    ```

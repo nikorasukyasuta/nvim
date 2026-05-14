@@ -6,12 +6,12 @@ memorizing.
 
 ## Three search scopes
 
-| Scope | Tool | Trigger |
-|---|---|---|
-| Current buffer | Built-in `/` and `?` | `/foo`, then `n` / `N` |
-| Current word | Built-in `*` / `#` | Cursor on word, `*` searches forward |
-| Project | Telescope `live_grep` | `<leader>fg` |
-| Just TODOs | todo-comments | `<leader>xt` or `:TodoTelescope` |
+| Scope          | Tool                  | Trigger                              |
+| -------------- | --------------------- | ------------------------------------ |
+| Current buffer | Built-in `/` and `?`  | `/foo`, then `n` / `N`               |
+| Current word   | Built-in `*` / `#`    | Cursor on word, `*` searches forward |
+| Project        | Telescope `live_grep` | `<leader>fg`                         |
+| Just TODOs     | todo-comments         | `<leader>xt` or `:TodoTelescope`     |
 
 ## Single buffer
 
@@ -42,27 +42,27 @@ Useful flags:
 
 ## Telescope live grep
 
-```
+```text
 <leader>fg
 ```
 
 Type as you go — `ripgrep` is doing the work, so smart-case and regex
 work by default.
 
-| Picker key | Action |
-|---|---|
-| `<C-n>` / `<C-p>` | Next / prev |
-| `<CR>` | Open in current window |
-| `<C-x>` / `<C-v>` / `<C-t>` | Open in hsplit / vsplit / tab |
-| `<C-q>` | Send all matches to quickfix list |
-| `<C-/>` | Show all picker keys |
+| Picker key                  | Action                            |
+| --------------------------- | --------------------------------- |
+| `<C-n>` / `<C-p>`           | Next / prev                       |
+| `<CR>`                      | Open in current window            |
+| `<C-x>` / `<C-v>` / `<C-t>` | Open in hsplit / vsplit / tab     |
+| `<C-q>`                     | Send all matches to quickfix list |
+| `<C-/>`                     | Show all picker keys              |
 
 ### Filter by glob
 
-In live grep, type your pattern, then ` -- *.ts` (note the `--`) to
+In live grep, type your pattern, then `-- *.ts` (note the `--`) to
 scope to TypeScript files only. Example:
 
-```
+```text
 useEffect -- *.tsx
 ```
 
@@ -82,18 +82,21 @@ The `<C-q>` → `:cdo` flow:
 2. `<C-q>` → all matches drop into the quickfix list. Open it
    anytime with `:copen`.
 3. Apply the substitute to every match in every file:
+
    ```vim
    :cdo s/oldName/newName/gc | update
    ```
+
    - `:cdo` iterates **entries** in quickfix.
    - `:cfdo` iterates **files** — use when the substitution should
      touch lines the grep didn't find (`:cfdo %s/old/new/g | update`).
    - `| update` saves only if the buffer changed.
+
 4. Step through unchanged manually with `:cnext` / `:cprev`.
 
 Tip: walk through changes in trouble for a nicer UI:
 
-```
+```text
 <leader>fg → search
 <C-q>      → into quickfix
 <leader>xq → open trouble quickfix view
@@ -116,7 +119,7 @@ map("n", "<leader>fw", "<cmd>Telescope grep_string<CR>",
 
 ## Useful regex patterns
 
-Vim's substitute uses *magic* mode by default — most metacharacters
+Vim's substitute uses _magic_ mode by default — most metacharacters
 need a `\`. The cleanest fix: prefix with `\v` (very magic).
 
 ```vim
@@ -131,15 +134,16 @@ match.
 
 ## Find without opening the file
 
-`<leader>fg` previews the file *under* the picker — scroll the file
+`<leader>fg` previews the file _under_ the picker — scroll the file
 list with `<C-n>` / `<C-p>` and read the right panel. Open only when
 you actually need to edit.
 
 ## Replace inside a visual selection only
 
-```
+```text
 v                  " enter visual mode
 [ select region ]
+```
 :                  " auto-fills :'<,'>
 s/old/new/g
 ```
@@ -147,7 +151,7 @@ s/old/new/g
 ## Replace in selected files only
 
 Send matches to quickfix from telescope, then delete the entries you
-*don't* want (open quickfix with `:copen`, then `dd` lines). Then
+_don't_ want (open quickfix with `:copen`, then `dd` lines). Then
 `:cdo s///`.
 
 For a richer per-result toggle UI, install `nvim-pack/nvim-spectre`
@@ -155,9 +159,10 @@ For a richer per-result toggle UI, install `nvim-pack/nvim-spectre`
 
 ## TODO comments as a search surface
 
-```
+```text
 <leader>xt    " telescope picker of every TODO/FIXME/NOTE/HACK
 ]t / [t       " next / prev TODO comment
+```
 :TodoTrouble  " all TODOs in trouble panel
 :TodoTrouble keywords=TODO,FIX,FIXME
 ```
@@ -166,9 +171,10 @@ For a richer per-result toggle UI, install `nvim-pack/nvim-spectre`
 
 ### Strip console.log from a JS project
 
-```
+```text
 <leader>fg → console\.log
 <C-q>
+```
 :cdo g/console\.log/d | update
 ```
 
@@ -176,9 +182,10 @@ For a richer per-result toggle UI, install `nvim-pack/nvim-spectre`
 
 ### Rename a CSS class everywhere
 
-```
+```text
 <leader>fg → my-old-class
 <C-q>
+```
 :cdo s/my-old-class/my-new-class/g | update
 ```
 
@@ -187,16 +194,18 @@ CSS class names, this is the workflow.
 
 ### Find every TODO I left this week
 
-```
+```text
 :TodoTelescope
 " Type the assignee or topic to filter
+```
 ```
 
 ### Find every usage of a deprecated API and replace
 
-```
+```text
 <leader>fg → oldApi
 <C-q>
+```
 :cdo s/oldApi(\([^)]*\))/newApi(\1)/g | update
 ```
 

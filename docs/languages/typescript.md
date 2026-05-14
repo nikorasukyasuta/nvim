@@ -2,18 +2,18 @@
 
 ## What's already wired
 
-| Piece | Provider |
-|---|---|
-| LSP | `ts_ls` (formerly tsserver) |
-| Lint / autofix LSP | `eslint` |
-| Treesitter | `typescript`, `tsx` |
-| Formatter | `prettier` (via conform) |
-| Tests | neotest + `neotest-jest` |
-| Auto-close JSX tags | `nvim-ts-autotag` (treesitter) |
-| Comment style in JSX | `nvim-ts-context-commentstring` |
-| Tailwind class IntelliSense | `tailwindcss` LSP |
+| Piece                       | Provider                        |
+| --------------------------- | ------------------------------- |
+| LSP                         | `ts_ls` (formerly tsserver)     |
+| Lint / autofix LSP          | `eslint`                        |
+| Treesitter                  | `typescript`, `tsx`             |
+| Formatter                   | `prettier` (via conform)        |
+| Tests                       | neotest + `neotest-jest`        |
+| Auto-close JSX tags         | `nvim-ts-autotag` (treesitter)  |
+| Comment style in JSX        | `nvim-ts-context-commentstring` |
+| Tailwind class IntelliSense | `tailwindcss` LSP               |
 
-You can open any `.ts` / `.tsx` file *right now* and get completion,
+You can open any `.ts` / `.tsx` file _right now_ and get completion,
 go-to-def, rename, format-on-save, and inline AI suggestions.
 
 ## What you need to add
@@ -38,7 +38,9 @@ export const sum = (a: number, b: number) => a + b;
 ```ts
 // src/sum.test.ts
 import { sum } from "./sum";
-test("adds", () => { expect(sum(2, 3)).toBe(5); });
+test("adds", () => {
+  expect(sum(2, 3)).toBe(5);
+});
 ```
 
 In `sum.test.ts`: `<leader>tt` runs the nearest test, `<leader>tf`
@@ -80,10 +82,12 @@ Fix one of these ways:
 
 1. Add `eslint-config-prettier` to your project and extend it last.
 2. Make ESLint format-on-save instead:
+
    ```lua
    -- in lua/nicola/plugins/formatter.lua
    typescript = { "eslint_d", "prettier" },
    ```
+
    `eslint_d` runs first (autofix), prettier runs second (final
    pass). Note: `eslint_d` is already installed via
    `mason-tool-installer`.
@@ -100,12 +104,12 @@ configured. It activates when it finds a `tailwind.config.{js,ts}`.
 
 ## Recommended extras
 
-| Plugin | Why |
-|---|---|
-| `pmizio/typescript-tools.nvim` | Drop-in replacement for `ts_ls` with project-wide diagnostics + faster large-repo perf. |
-| `dmmulroy/ts-error-translator.nvim` | Translates cryptic TS errors into English. |
-| `marilari88/neotest-vitest` | Vitest projects — swap in for `neotest-jest`. |
-| `b0o/SchemaStore.nvim` | JSON schema for `tsconfig.json`, `package.json`, etc. via jsonls. |
+| Plugin                              | Why                                                                                     |
+| ----------------------------------- | --------------------------------------------------------------------------------------- |
+| `pmizio/typescript-tools.nvim`      | Drop-in replacement for `ts_ls` with project-wide diagnostics + faster large-repo perf. |
+| `dmmulroy/ts-error-translator.nvim` | Translates cryptic TS errors into English.                                              |
+| `marilari88/neotest-vitest`         | Vitest projects — swap in for `neotest-jest`.                                           |
+| `b0o/SchemaStore.nvim`              | JSON schema for `tsconfig.json`, `package.json`, etc. via jsonls.                       |
 
 ## Gotchas
 

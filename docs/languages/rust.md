@@ -2,10 +2,10 @@
 
 ## What's already wired
 
-| Piece | Provider |
-|---|---|
-| Treesitter | `rust` |
-| Tests | neotest + `neotest-rust` |
+| Piece      | Provider                 |
+| ---------- | ------------------------ |
+| Treesitter | `rust`                   |
+| Tests      | neotest + `neotest-rust` |
 
 LSP and formatter are **not** yet enabled.
 
@@ -129,11 +129,11 @@ the terminal.
 
 ## Recommended extras
 
-| Plugin | Why |
-|---|---|
-| `mrcjkb/rustaceanvim` | The way most folks use Rust in nvim. Replaces vanilla lspconfig wiring with a richer integration (runnables, macro-expand, debug). If you adopt it, **remove** rust_analyzer from your lspconfig servers list — rustaceanvim manages the client itself. |
-| `Saecki/crates.nvim` | Completion + version diagnostics inside `Cargo.toml`. |
-| `mfussenegger/nvim-dap` + `vadimcn/codelldb` (Mason) | Step debugging. |
+| Plugin                                               | Why                                                                                                                                                                                                                                                     |
+| ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `mrcjkb/rustaceanvim`                                | The way most folks use Rust in nvim. Replaces vanilla lspconfig wiring with a richer integration (runnables, macro-expand, debug). If you adopt it, **remove** rust_analyzer from your lspconfig servers list — rustaceanvim manages the client itself. |
+| `Saecki/crates.nvim`                                 | Completion + version diagnostics inside `Cargo.toml`.                                                                                                                                                                                                   |
+| `mfussenegger/nvim-dap` + `vadimcn/codelldb` (Mason) | Step debugging.                                                                                                                                                                                                                                         |
 
 ## Gotchas
 

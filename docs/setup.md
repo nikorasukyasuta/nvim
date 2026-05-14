@@ -4,19 +4,19 @@ Bootstrapping this config on a fresh machine.
 
 ## 1. Prerequisites
 
-| Binary | Why | Install |
-|---|---|---|
-| `nvim` 0.10+ | The editor itself | `pacman -S neovim` / `brew install neovim` / [appimage](https://github.com/neovim/neovim/releases) |
-| `git` | Plugin manager clones with this | distro package |
-| `rg` (ripgrep) | Telescope live grep | `pacman -S ripgrep` / `brew install ripgrep` |
-| `fd` | Faster telescope file finder | `pacman -S fd` / `brew install fd` |
-| A Nerd Font | Icons in tree, statusline, etc. | https://www.nerdfonts.com — set your terminal font to e.g. `JetBrainsMono Nerd Font` |
-| `node` + `npm` | Most LSPs (`ts_ls`, `eslint`, `cssls`, …) need it | `nvm install --lts` |
-| `python3` + `pip` | `pyright`, `black`, `isort` | distro package |
-| `gcc` / `make` | Treesitter parsers, LuaSnip's `jsregexp` | `pacman -S base-devel` / `xcode-select --install` |
-| `lazygit` | `<leader>gg` | https://github.com/jesseduffield/lazygit |
-| `ollama` | Local AI inference | `curl -fsSL https://ollama.com/install.sh \| sh` |
-| `win32yank.exe` | **WSL only** — clipboard bridge | `scoop install win32yank` on the Windows side |
+| Binary            | Why                                               | Install                                                                                            |
+| ----------------- | ------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `nvim` 0.10+      | The editor itself                                 | `pacman -S neovim` / `brew install neovim` / [appimage](https://github.com/neovim/neovim/releases) |
+| `git`             | Plugin manager clones with this                   | distro package                                                                                     |
+| `rg` (ripgrep)    | Telescope live grep                               | `pacman -S ripgrep` / `brew install ripgrep`                                                       |
+| `fd`              | Faster telescope file finder                      | `pacman -S fd` / `brew install fd`                                                                 |
+| A Nerd Font       | Icons in tree, statusline, etc.                   | <https://www.nerdfonts.com> — set your terminal font to e.g. `JetBrainsMono Nerd Font`             |
+| `node` + `npm`    | Most LSPs (`ts_ls`, `eslint`, `cssls`, …) need it | `nvm install --lts`                                                                                |
+| `python3` + `pip` | `pyright`, `black`, `isort`                       | distro package                                                                                     |
+| `gcc` / `make`    | Treesitter parsers, LuaSnip's `jsregexp`          | `pacman -S base-devel` / `xcode-select --install`                                                  |
+| `lazygit`         | `<leader>gg`                                      | <https://github.com/jesseduffield/lazygit>                                                         |
+| `ollama`          | Local AI inference                                | `curl -fsSL https://ollama.com/install.sh \| sh`                                                   |
+| `win32yank.exe`   | **WSL only** — clipboard bridge                   | `scoop install win32yank` on the Windows side                                                      |
 
 ## 2. Clone the config
 
@@ -38,7 +38,7 @@ Expect noise the first time:
 
 1. **lazy.nvim** bootstraps itself, then auto-installs every plugin.
 2. **Treesitter** compiles parsers (cc/make required).
-3. **Mason** does *not* run until a buffer of a matching filetype opens.
+3. **Mason** does _not_ run until a buffer of a matching filetype opens.
 4. **LuaSnip** builds `jsregexp` via `make`.
 
 Wait for `:Lazy` to show all green. If something failed:
@@ -88,11 +88,11 @@ should appear. If not, see `troubleshooting.md → "AI never suggests"`.
 
 ## 6. Optional but nice
 
-| Tool | Why |
-|---|---|
-| `gh` (GitHub CLI) | Pairs with lazygit's PR view |
-| `delta` | Better diff inside lazygit (set in `~/.config/lazygit/config.yml`) |
-| `tmux` | Pairs with `<C-h/j/k/l>` if you also install vim-tmux-navigator |
+| Tool              | Why                                                                           |
+| ----------------- | ----------------------------------------------------------------------------- |
+| `gh` (GitHub CLI) | Pairs with lazygit's PR view                                                  |
+| `delta`           | Better diff inside lazygit (set in `~/.config/lazygit/config.yml`)            |
+| `tmux`            | Pairs with `<C-h/j/k/l>` if you also install vim-tmux-navigator               |
 | `tree-sitter-cli` | Build parsers locally with `:TSInstall` for languages not in the default list |
 
 ## 7. Smoke test

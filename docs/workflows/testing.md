@@ -5,44 +5,44 @@ UI work across JS/TS (jest), Python (pytest), Go, and Rust.
 
 ## At a glance
 
-| Key | Action |
-|---|---|
-| `<leader>tt` | Run nearest test |
-| `<leader>tf` | Run all tests in current file |
+| Key          | Action                                           |
+| ------------ | ------------------------------------------------ |
+| `<leader>tt` | Run nearest test                                 |
+| `<leader>tf` | Run all tests in current file                    |
 | `<leader>td` | Debug nearest test (needs `nvim-dap`; see below) |
-| `<leader>tl` | Re-run the last run |
-| `<leader>ts` | Toggle summary panel (tree of all tests) |
-| `<leader>to` | Output in a floating window |
-| `<leader>tO` | Output in a bottom split panel |
-| `<leader>tx` | Stop the currently running tests |
+| `<leader>tl` | Re-run the last run                              |
+| `<leader>ts` | Toggle summary panel (tree of all tests)         |
+| `<leader>to` | Output in a floating window                      |
+| `<leader>tO` | Output in a bottom split panel                   |
+| `<leader>tx` | Stop the currently running tests                 |
 
 Status appears as gutter signs and virtual text next to each test:
 
-| Sign | Meaning |
-|---|---|
-| `` | Passed |
-| `` | Running |
-| `` | Failed |
-| `` | Skipped |
-| `` | Unknown / not discovered |
+| Sign | Meaning                  |
+| ---- | ------------------------ |
+| ``   | Passed                   |
+| ``   | Running                  |
+| ``   | Failed                   |
+| ``   | Skipped                  |
+| ``   | Unknown / not discovered |
 
 ## The summary panel
 
 `<leader>ts` opens a tree of every test the adapter discovered. Inside:
 
-| Key | Action |
-|---|---|
-| `<CR>` | Expand / collapse node |
-| `r` | Run node |
-| `d` | Debug node |
-| `o` | Show output for node |
-| `e` | Expand all |
-| `m` | Mark for batch |
-| `R` | Run all marked |
-| `J` / `K` | Next / prev failed |
-| `w` | Watch (re-run on file change) |
-| `i` | Jump to test source |
-| `u` | Stop |
+| Key       | Action                        |
+| --------- | ----------------------------- |
+| `<CR>`    | Expand / collapse node        |
+| `r`       | Run node                      |
+| `d`       | Debug node                    |
+| `o`       | Show output for node          |
+| `e`       | Expand all                    |
+| `m`       | Mark for batch                |
+| `R`       | Run all marked                |
+| `J` / `K` | Next / prev failed            |
+| `w`       | Watch (re-run on file change) |
+| `i`       | Jump to test source           |
+| `u`       | Stop                          |
 
 ## Reading failure output
 
@@ -107,6 +107,7 @@ thing to "Wallaby" you'll get for free.
 strategy. **This config does not ship nvim-dap.** To enable:
 
 1. Add a new plugin file `lua/nicola/plugins/dap.lua`:
+
    ```lua
    return {
        "mfussenegger/nvim-dap",
@@ -123,6 +124,7 @@ strategy. **This config does not ship nvim-dap.** To enable:
        end,
    }
    ```
+
 2. `:Lazy sync` → install language-specific DAP servers via Mason
    (`:MasonInstall debugpy js-debug-adapter delve codelldb`).
 3. `<leader>td` from inside a test will now drop into the debugger.

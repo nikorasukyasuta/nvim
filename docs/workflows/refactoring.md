@@ -5,8 +5,8 @@ the job.
 
 ## 1. Single-symbol rename (LSP)
 
-| Key | Action |
-|---|---|
+| Key          | Action                                        |
+| ------------ | --------------------------------------------- |
 | `<leader>rn` | Rename symbol under cursor across the project |
 
 The LSP renames every reference in the workspace — not just open
@@ -24,8 +24,8 @@ When it won't work:
 
 ## 2. Code action (LSP)
 
-| Key | Action |
-|---|---|
+| Key          | Action                   |
+| ------------ | ------------------------ |
 | `<leader>ca` | Code action menu (n / v) |
 
 Code actions are LSP-supplied refactors and fixes:
@@ -44,26 +44,26 @@ In visual mode, the actions menu narrows to range-scoped refactors
 `nvim-surround` covers the "change/add/remove brackets, quotes, tags"
 case:
 
-| Sequence | Effect |
-|---|---|
-| `ysiw"` | Wrap word: `foo` → `"foo"` |
-| `ysip{` | Wrap paragraph in `{ }` |
-| `cs"'` | Change `"foo"` → `'foo'` |
-| `cst<div>` | Change tag (`<span>foo</span>` → `<div>foo</div>`) |
-| `ds(` | Delete surrounding parens |
-| `S<tag>` (visual) | Surround selection with HTML tag |
+| Sequence          | Effect                                             |
+| ----------------- | -------------------------------------------------- |
+| `ysiw"`           | Wrap word: `foo` → `"foo"`                         |
+| `ysip{`           | Wrap paragraph in `{ }`                            |
+| `cs"'`            | Change `"foo"` → `'foo'`                           |
+| `cst<div>`        | Change tag (`<span>foo</span>` → `<div>foo</div>`) |
+| `ds(`             | Delete surrounding parens                          |
+| `S<tag>` (visual) | Surround selection with HTML tag                   |
 
 JSX / HTML aware via treesitter — `cst` understands tag elements, not
 just `<` and `>`.
 
 ## 4. Comment / uncomment
 
-| Key | Action |
-|---|---|
-| `gcc` | Toggle current line |
+| Key          | Action                            |
+| ------------ | --------------------------------- |
+| `gcc`        | Toggle current line               |
 | `gc{motion}` | Toggle range (`gcap` = paragraph) |
-| `gc` (v) | Toggle selection |
-| `gbc` | Block-comment line |
+| `gc` (v)     | Toggle selection                  |
+| `gbc`        | Block-comment line                |
 
 Filetype-aware: JSX flips between `// ...` outside tags and
 `{/* ... */}` inside, thanks to `nvim-ts-context-commentstring`.
@@ -87,19 +87,22 @@ For project-wide:
 
 1. `<leader>fg` → live grep `oldName`.
 2. `<C-q>` → send all matches to the **quickfix list**.
+
 3. ```vim
    :cdo s/oldName/newName/gc | update
    ```
+
    - `:cdo` runs the command for every entry in quickfix.
    - `s///` is the substitute (use `s/.../.../gc` to confirm each).
    - `| update` writes the buffer if it changed.
+
 4. (Optional) `:cnext` / `:cprev` to walk results manually.
 
 This is faster than any plugin once you've done it a few times.
 
 ### Path C — install nvim-spectre
 
-For a *visual* replace UI (preview before applying, regex / glob
+For a _visual_ replace UI (preview before applying, regex / glob
 support, per-result toggle), add `nvim-pack/nvim-spectre`. It's not in
 this config — see [plugins.md → not installed](../plugins.md) for the
 exact snippet.
@@ -126,22 +129,23 @@ Tips:
 
 Vim's built-ins handle most "move this block somewhere else":
 
-| Sequence | Effect |
-|---|---|
-| `dap` then `p` elsewhere | Cut paragraph, paste |
-| `:m +5` | Move current line down 5 |
-| `:5,10m 30` | Move lines 5-10 to after line 30 |
-| `>ap` / `<ap` | Indent / dedent paragraph |
-| In visual: `J` / `K` | Move highlighted lines up / down (this config) |
+| Sequence                 | Effect                                         |
+| ------------------------ | ---------------------------------------------- |
+| `dap` then `p` elsewhere | Cut paragraph, paste                           |
+| `:m +5`                  | Move current line down 5                       |
+| `:5,10m 30`              | Move lines 5-10 to after line 30               |
+| `>ap` / `<ap`            | Indent / dedent paragraph                      |
+| In visual: `J` / `K`     | Move highlighted lines up / down (this config) |
 
 ## 8. Treesitter-scoped operations
 
-Selecting a *function* / *block* / *parameter* exactly is what
+Selecting a _function_ / _block_ / _parameter_ exactly is what
 treesitter incremental selection is for:
 
-```
+```text
 <C-space>         " start at smallest node
 <C-space><C-space> " grow until the function is selected
+```
 gc                 " comment it
 " or
 <leader>ax         " AI-refactor it

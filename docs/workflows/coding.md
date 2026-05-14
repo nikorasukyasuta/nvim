@@ -20,15 +20,16 @@ That's it. Everything else is a refinement of one of those steps.
 
 When the popup is open:
 
-| Key | Action |
-|---|---|
-| `<Tab>` / `<S-Tab>` | Next / prev item |
-| `<CR>` | Accept selected item |
-| `<C-Space>` | Force-open menu (e.g. after a `.`) |
-| `<C-b>` / `<C-f>` | Scroll the docs side-panel |
-| `<C-e>` | Dismiss menu |
+| Key                 | Action                             |
+| ------------------- | ---------------------------------- |
+| `<Tab>` / `<S-Tab>` | Next / prev item                   |
+| `<CR>`              | Accept selected item               |
+| `<C-Space>`         | Force-open menu (e.g. after a `.`) |
+| `<C-b>` / `<C-f>`   | Scroll the docs side-panel         |
+| `<C-e>`             | Dismiss menu                       |
 
 Source priorities (highest first):
+
 1. LSP — semantic completions from the language server
 2. LuaSnip — registered snippets
 3. Path — paths when you type `./...` / `~/...`
@@ -41,24 +42,24 @@ The little tag on the right of each item (`[LSP]`, `[Snip]`, `[Buf]`,
 
 Once a server attaches, these keymaps are buffer-local:
 
-| Key | Action |
-|---|---|
-| `gd` | Go to definition |
-| `gD` | Go to declaration |
-| `gr` | References (uses telescope picker) |
-| `gi` | Implementation |
-| `gt` | Type definition |
-| `K` | Hover docs (press `K` again to enter the float; `q` to close) |
-| `<leader>cs` | Signature help (parameter hints) |
+| Key          | Action                                                        |
+| ------------ | ------------------------------------------------------------- |
+| `gd`         | Go to definition                                              |
+| `gD`         | Go to declaration                                             |
+| `gr`         | References (uses telescope picker)                            |
+| `gi`         | Implementation                                                |
+| `gt`         | Type definition                                               |
+| `K`          | Hover docs (press `K` again to enter the float; `q` to close) |
+| `<leader>cs` | Signature help (parameter hints)                              |
 
 Jump back with `<C-o>`, forward with `<C-i>`. These are the vim
-*jumplist*, not LSP — they work for any motion.
+_jumplist_, not LSP — they work for any motion.
 
 ## Rename & code actions
 
-| Key | Action |
-|---|---|
-| `<leader>rn` | Rename symbol under cursor (project-wide via LSP) |
+| Key          | Action                                                  |
+| ------------ | ------------------------------------------------------- |
+| `<leader>rn` | Rename symbol under cursor (project-wide via LSP)       |
 | `<leader>ca` | Code action menu (auto-imports, quick fixes, refactors) |
 
 The rename prompt and code-action picker are routed through
@@ -69,13 +70,13 @@ The rename prompt and code-action picker are routed through
 LSP shoves diagnostics into the gutter and as virtual text. To
 navigate them:
 
-| Key | Action |
-|---|---|
-| `]d` / `[d` | Next / prev |
+| Key          | Action                                    |
+| ------------ | ----------------------------------------- |
+| `]d` / `[d`  | Next / prev                               |
 | `<leader>dl` | Float for the current line (full message) |
-| `<leader>dq` | Send all to the location list (`:lopen`) |
-| `<leader>xX` | Buffer diagnostics in trouble panel |
-| `<leader>xx` | Workspace diagnostics in trouble panel |
+| `<leader>dq` | Send all to the location list (`:lopen`)  |
+| `<leader>xX` | Buffer diagnostics in trouble panel       |
+| `<leader>xx` | Workspace diagnostics in trouble panel    |
 
 ## Snippets
 
@@ -98,11 +99,11 @@ better, make a sibling collection and `require("luasnip.loaders.from_vscode").lo
 
 ## Formatting
 
-| Trigger | Result |
-|---|---|
-| `:w` | Format on save via conform.nvim |
-| `<leader>f` (n) | Format entire buffer now |
-| `<leader>f` (v) | Format selected range |
+| Trigger         | Result                          |
+| --------------- | ------------------------------- |
+| `:w`            | Format on save via conform.nvim |
+| `<leader>f` (n) | Format entire buffer now        |
+| `<leader>f` (v) | Format selected range           |
 
 Per-filetype formatters live in `lua/nicola/plugins/formatter.lua`.
 Add a new one:
@@ -128,12 +129,12 @@ falls back to `vim.lsp.buf.format()` (because `lsp_fallback = true`).
 
 ## Comments
 
-| Key | Action |
-|---|---|
-| `gcc` | Toggle current line |
+| Key          | Action                            |
+| ------------ | --------------------------------- |
+| `gcc`        | Toggle current line               |
 | `gc{motion}` | e.g. `gcap` = comment a paragraph |
-| `gc` (v) | Toggle selection |
-| `gbc` | Block-style comment |
+| `gc` (v)     | Toggle selection                  |
+| `gbc`        | Block-style comment               |
 
 JSX, Vue, Astro, etc. use `nvim-ts-context-commentstring` so you get
 `{/* ... */}` inside JSX and `// ...` outside — automatically.
@@ -142,29 +143,29 @@ JSX, Vue, Astro, etc. use `nvim-ts-context-commentstring` so you get
 
 Manipulate the pair around a target:
 
-| Key | Action |
-|---|---|
-| `ysiw"` | Wrap word in `"..."` |
-| `ysip{` | Wrap paragraph in `{ ... }` |
-| `cs"'` | Change `"..."` → `'...'` |
-| `ds(` | Delete surrounding parens |
+| Key           | Action                          |
+| ------------- | ------------------------------- |
+| `ysiw"`       | Wrap word in `"..."`            |
+| `ysip{`       | Wrap paragraph in `{ ... }`     |
+| `cs"'`        | Change `"..."` → `'...'`        |
+| `ds(`         | Delete surrounding parens       |
 | `Sb` (visual) | Surround selection with `(...)` |
 
 ## Treesitter incremental selection
 
 Useful when you need to grow a selection by syntax node, not by line:
 
-| Key | Action |
-|---|---|
-| `<C-space>` | Start / grow selection to next AST node |
-| `<BS>` (visual) | Shrink one node |
+| Key             | Action                                  |
+| --------------- | --------------------------------------- |
+| `<C-space>`     | Start / grow selection to next AST node |
+| `<BS>` (visual) | Shrink one node                         |
 
 Great for "select this whole function then comment it out" with one
 chord.
 
 ## A typical edit session
 
-```
+```text
 <leader>ff  →  pick file
 gd          →  jump to a callee
 K           →  hover docs

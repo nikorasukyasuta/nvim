@@ -109,7 +109,7 @@ test "sum adds" {
 
 Build & test from a toggleterm:
 
-```
+```sh
 <leader>\h
 zig build run
 zig build test
@@ -122,15 +122,19 @@ Or `zig test src/main.zig` to run the embedded `test` blocks directly.
 - **Tests live next to code** as `test "..." { ... }` blocks. There's
   no neotest adapter for Zig at the moment; use `:!zig test %` or
   bind it:
+
   ```lua
   map("n", "<leader>tz", "<cmd>!zig test %<CR>", opts("Zig: test file"))
   ```
+
 - **`build.zig` is Zig** — same language, same LSP. Edit it in nvim
   like any other Zig file.
 - **Inlay hints** show inferred types and `comptime` results. Toggle:
+
   ```vim
   :lua vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled())
   ```
+
 - **Error traces**: when a test fails, `zig` prints colored stack
   frames with file:line. They're clickable with `gf` if you have the
   cursor on the path.
@@ -144,7 +148,7 @@ genuinely unique nvim experience.
 
 ### The cache
 
-```
+```text
 zig-cache/
 zig-out/
 ```
@@ -154,10 +158,10 @@ Add to `.gitignore`. zls also creates a small DB; on weirdness,
 
 ## Recommended extras
 
-| Plugin | Why |
-|---|---|
-| `ziglang/zig.vim` | Adds extra ftdetect / syntax niceties beyond treesitter, but conflicts with `zig.vim`'s auto-format on save — set `let g:zig_fmt_autosave = 0` in your config to let conform own it. |
-| `mfussenegger/nvim-dap` + `lldb-vscode` | Step debugging. |
+| Plugin                                  | Why                                                                                                                                                                                  |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `ziglang/zig.vim`                       | Adds extra ftdetect / syntax niceties beyond treesitter, but conflicts with `zig.vim`'s auto-format on save — set `let g:zig_fmt_autosave = 0` in your config to let conform own it. |
+| `mfussenegger/nvim-dap` + `lldb-vscode` | Step debugging.                                                                                                                                                                      |
 
 ## Gotchas
 

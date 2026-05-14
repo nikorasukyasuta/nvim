@@ -16,7 +16,7 @@ existing plugins, and is easy to find six months from now.
 4. **Don't double-bind.** Before adding a new keymap, grep for the
    `<lhs>` in `lua/nicola/`. Resolve collisions before merging.
 5. **Document non-obvious choices** at the top of the plugin file
-   with a 1-3 line comment explaining *why*, not what.
+   with a 1-3 line comment explaining _why_, not what.
 6. **No silent failures.** If a plugin requires external state
    (Ollama, lazygit, …), say so in the file's header comment and in
    [setup.md](setup.md).
@@ -65,15 +65,15 @@ return {
 
 ## Lazy-load trigger cheat-sheet
 
-| Trigger | Use when | Example |
-|---|---|---|
-| `event = "VeryLazy"` | UI / supporting plugins not needed at startup. | which-key, dressing, bufferline, surround |
-| `event = { "BufReadPre", "BufNewFile" }` | Loads when *any* file opens; e.g. LSP, treesitter, formatter. | lspconfig, conform, treesitter |
-| `event = "InsertEnter"` | Needed only when typing. | nvim-cmp, autopairs |
-| `cmd = { "MyCmd" }` | A plugin you invoke explicitly. | lazygit, neotest, toggleterm |
-| `keys = { "<leader>x" }` | Triggered only by a keypress. | trouble, harpoon |
-| `ft = { "go" }` | Filetype-specific tools. | language extensions |
-| `lazy = false, priority = 1000` | Colorschemes only. | kanagawa |
+| Trigger                                  | Use when                                                      | Example                                   |
+| ---------------------------------------- | ------------------------------------------------------------- | ----------------------------------------- |
+| `event = "VeryLazy"`                     | UI / supporting plugins not needed at startup.                | which-key, dressing, bufferline, surround |
+| `event = { "BufReadPre", "BufNewFile" }` | Loads when _any_ file opens; e.g. LSP, treesitter, formatter. | lspconfig, conform, treesitter            |
+| `event = "InsertEnter"`                  | Needed only when typing.                                      | nvim-cmp, autopairs                       |
+| `cmd = { "MyCmd" }`                      | A plugin you invoke explicitly.                               | lazygit, neotest, toggleterm              |
+| `keys = { "<leader>x" }`                 | Triggered only by a keypress.                                 | trouble, harpoon                          |
+| `ft = { "go" }`                          | Filetype-specific tools.                                      | language extensions                       |
+| `lazy = false, priority = 1000`          | Colorschemes only.                                            | kanagawa                                  |
 
 If you don't pick a trigger, lazy.nvim loads the plugin eagerly,
 which adds to startup time. Always pick the strictest trigger that
@@ -94,23 +94,24 @@ still works.
 
 `<leader>` prefixes are grouped (see [overview.md → keymap namespaces](overview.md#keymap-namespaces)):
 
-| Prefix | Owner |
-|---|---|
-| `<leader>a` | AI |
-| `<leader>b` | Buffers |
+| Prefix      | Owner                                  |
+| ----------- | -------------------------------------- |
+| `<leader>a` | AI                                     |
+| `<leader>b` | Buffers                                |
 | `<leader>c` | Code (LSP code action, signature help) |
-| `<leader>d` | Diagnostics |
-| `<leader>f` | Find (telescope) / Format |
-| `<leader>g` | Git |
-| `<leader>h` | Harpoon |
-| `<leader>r` | Rename |
-| `<leader>s` | Splits |
-| `<leader>t` | Tests |
-| `<leader>\` | Terminals |
-| `<leader>x` | Trouble |
+| `<leader>d` | Diagnostics                            |
+| `<leader>f` | Find (telescope) / Format              |
+| `<leader>g` | Git                                    |
+| `<leader>h` | Harpoon                                |
+| `<leader>r` | Rename                                 |
+| `<leader>s` | Splits                                 |
+| `<leader>t` | Tests                                  |
+| `<leader>\` | Terminals                              |
+| `<leader>x` | Trouble                                |
 
 **Adding a new namespace?** Pick a letter not in the table, then add
 it to:
+
 1. `lua/nicola/plugins/which-key.lua` `spec` table.
 2. `docs/keymaps.md` (group entry + the keys themselves).
 3. `docs/overview.md` namespace table.
@@ -133,28 +134,28 @@ map("n", "<leader>xx", "<cmd>Trouble diagnostics<CR>")
 
 Before adding the plugin, answer these:
 
-| Question | If yes |
-|---|---|
-| Does it bind any of my existing `<leader>` keys? | Remap one. |
-| Does it bind insert-mode `<Tab>` / `<CR>` / `<C-Space>`? | Move it. nvim-cmp owns those. |
-| Does it install a `BufWritePre` autocmd that formats? | Remove — conform.nvim is the single owner. |
-| Does it register a `LspAttach` autocmd that sets keymaps? | Remove — `keymaps.lua` is the single owner. |
-| Does it add a colorscheme call? | Move into `kanagawa.lua` or fork the colorscheme file. Only one `colorscheme` should run. |
-| Does it require a binary not in `setup.md`? | Add a row to the table. |
-| Does it duplicate a plugin already installed? | Pick one; remove the loser. |
+| Question                                                  | If yes                                                                                    |
+| --------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| Does it bind any of my existing `<leader>` keys?          | Remap one.                                                                                |
+| Does it bind insert-mode `<Tab>` / `<CR>` / `<C-Space>`?  | Move it. nvim-cmp owns those.                                                             |
+| Does it install a `BufWritePre` autocmd that formats?     | Remove — conform.nvim is the single owner.                                                |
+| Does it register a `LspAttach` autocmd that sets keymaps? | Remove — `keymaps.lua` is the single owner.                                               |
+| Does it add a colorscheme call?                           | Move into `kanagawa.lua` or fork the colorscheme file. Only one `colorscheme` should run. |
+| Does it require a binary not in `setup.md`?               | Add a row to the table.                                                                   |
+| Does it duplicate a plugin already installed?             | Pick one; remove the loser.                                                               |
 
 ## When to update vs add a file
 
-| Situation | Action |
-|---|---|
-| New plugin for a distinct feature | New file under `plugins/`. |
-| Add a source to `nvim-cmp` | Edit `cmp.lua`. |
-| Add an LSP server | Edit `mason.lua` *and* `lspconfig.lua`. |
-| Add a formatter | Edit `formatter.lua` (and `mason.lua` if Mason should install it). |
-| Add a treesitter parser | Edit `treesitter.lua`. |
-| Add a neotest adapter | Edit `neotest.lua` (deps + adapters list). |
-| Add an AI prompt | Edit `ai.lua` (after `gen.setup`). |
-| Add a generic keymap | Edit `keymaps.lua`. |
+| Situation                         | Action                                                             |
+| --------------------------------- | ------------------------------------------------------------------ |
+| New plugin for a distinct feature | New file under `plugins/`.                                         |
+| Add a source to `nvim-cmp`        | Edit `cmp.lua`.                                                    |
+| Add an LSP server                 | Edit `mason.lua` _and_ `lspconfig.lua`.                            |
+| Add a formatter                   | Edit `formatter.lua` (and `mason.lua` if Mason should install it). |
+| Add a treesitter parser           | Edit `treesitter.lua`.                                             |
+| Add a neotest adapter             | Edit `neotest.lua` (deps + adapters list).                         |
+| Add an AI prompt                  | Edit `ai.lua` (after `gen.setup`).                                 |
+| Add a generic keymap              | Edit `keymaps.lua`.                                                |
 
 ## Docs you should touch when adding a plugin
 

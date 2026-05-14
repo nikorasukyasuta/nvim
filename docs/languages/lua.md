@@ -2,11 +2,11 @@
 
 ## What's already wired
 
-| Piece | Provider |
-|---|---|
-| LSP | `lua_ls` (with the `vim` global registered, via `neodev.nvim`) |
-| Treesitter | `lua` |
-| Formatter | `stylua` (via conform) |
+| Piece      | Provider                                                       |
+| ---------- | -------------------------------------------------------------- |
+| LSP        | `lua_ls` (with the `vim` global registered, via `neodev.nvim`) |
+| Treesitter | `lua`                                                          |
+| Formatter  | `stylua` (via conform)                                         |
 
 Editing this config itself is the primary use case — `neodev.nvim`
 auto-supplies the full nvim API types when you're in
@@ -65,9 +65,11 @@ The `=` prefix is shorthand for `print(vim.inspect(...))`.
   signature.
 - **Reload a Lua module without restarting** nvim — handy for
   iterating on config:
+
   ```vim
   :lua package.loaded["nicola.keymaps"] = nil; require("nicola.keymaps")
   ```
+
 - **Try an expression**: `:lua = require("nvim-cmp").config` —
   dumps the table.
 
@@ -75,6 +77,7 @@ The `=` prefix is shorthand for `print(vim.inspect(...))`.
 
 - `lua_ls` reads `.luarc.json` for project-scoped settings. Useful
   fields:
+
   ```json
   {
     "runtime.version": "LuaJIT",
@@ -82,6 +85,7 @@ The `=` prefix is shorthand for `print(vim.inspect(...))`.
     "workspace.library": ["${3rd}/luv/library"]
   }
   ```
+
 - For "Love2D" / "OpenResty" projects, set `runtime.version` and add
   the appropriate `workspace.library` entries.
 
@@ -97,11 +101,11 @@ stylua runs on every `:w`. To temporarily disable:
 
 ## Recommended extras
 
-| Plugin | Why |
-|---|---|
-| `folke/lazydev.nvim` | Successor to neodev; even better completion for plugin authors. Swap in if you're writing plugins. |
-| `nvim-lua/plenary.nvim` | Already installed. Useful test runner: `plenary.busted`. |
-| `lewis6991/hover.nvim` | Multi-source hover (LSP + plugin docs). |
+| Plugin                  | Why                                                                                                |
+| ----------------------- | -------------------------------------------------------------------------------------------------- |
+| `folke/lazydev.nvim`    | Successor to neodev; even better completion for plugin authors. Swap in if you're writing plugins. |
+| `nvim-lua/plenary.nvim` | Already installed. Useful test runner: `plenary.busted`.                                           |
+| `lewis6991/hover.nvim`  | Multi-source hover (LSP + plugin docs).                                                            |
 
 ## Gotchas
 

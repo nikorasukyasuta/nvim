@@ -6,25 +6,25 @@ this one is method-driven.
 
 ## The five commands you'll use
 
-| Command | When |
-|---|---|
-| `:checkhealth` | First. Always. |
-| `:Lazy` | "Did this plugin even load?" |
-| `:LspInfo` / `:LspLog` | LSP-shaped weirdness. |
-| `:messages` | Errors flew past on startup. |
-| `:verbose map <key>` | "Who took my keybind?" |
+| Command                | When                         |
+| ---------------------- | ---------------------------- |
+| `:checkhealth`         | First. Always.               |
+| `:Lazy`                | "Did this plugin even load?" |
+| `:LspInfo` / `:LspLog` | LSP-shaped weirdness.        |
+| `:messages`            | Errors flew past on startup. |
+| `:verbose map <key>`   | "Who took my keybind?"       |
 
 If you don't know where to start, run `:checkhealth` and read top to
 bottom.
 
 ## Finding which file did a thing
 
-| Question | Command |
-|---|---|
-| Who set this keymap? | `:verbose map <lhs>` |
-| Who set this option? | `:verbose set <option>?` |
-| Who defined this command? | `:verbose command <name>` |
-| Which autocmd fires on this event? | `:au BufWritePre` |
+| Question                              | Command                                     |
+| ------------------------------------- | ------------------------------------------- |
+| Who set this keymap?                  | `:verbose map <lhs>`                        |
+| Who set this option?                  | `:verbose set <option>?`                    |
+| Who defined this command?             | `:verbose command <name>`                   |
+| Which autocmd fires on this event?    | `:au BufWritePre`                           |
 | Where is this Lua module loaded from? | `:lua print(package.loaded["module.name"])` |
 
 `:verbose` prefixes any command with a "last set from" trailer. It's
@@ -160,7 +160,7 @@ git diff lazy-lock.json
 `:verbose map <C-y>` is the answer 95% of the time. The output ends
 with:
 
-```
+```text
 Last set from <path>:<line>
 ```
 
@@ -171,7 +171,7 @@ re-check the file you expected to set it.
 
 ## "Lua module not found"
 
-```
+```text
 module 'foo' not found
 ```
 
@@ -219,7 +219,7 @@ something from them, then delete.
 
 ## When you find a bug worth filing
 
-- nvim itself: https://github.com/neovim/neovim/issues
+- nvim itself: <https://github.com/neovim/neovim/issues>
 - A plugin: its repo (in plugin's `lua/nicola/plugins/<file>.lua`).
 - Always include `:checkhealth` output, `nvim --version`, the plugin
   commit from `lazy-lock.json`, and a minimal `init.lua` repro

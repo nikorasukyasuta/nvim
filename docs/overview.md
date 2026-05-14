@@ -5,7 +5,7 @@ any part of it without surprise.
 
 ## Directory layout
 
-```
+```text
 ~/.config/nvim/
 ├── init.lua                      # Entry point. Sets leader, requires the three modules below.
 ├── lazy-lock.json                # Pinned plugin commits (commit this with the config).
@@ -45,11 +45,11 @@ any part of it without surprise.
 
 State that lives **outside** the repo (so `git clone` stays clean):
 
-| Path | Holds |
-|---|---|
+| Path                   | Holds                                              |
+| ---------------------- | -------------------------------------------------- |
 | `~/.local/share/nvim/` | Lazy.nvim installs, Mason binaries, LuaSnip cache. |
-| `~/.local/state/nvim/` | Session/undo/swap/shada. |
-| `~/.cache/nvim/` | Compiled lua, treesitter parsers cache. |
+| `~/.local/state/nvim/` | Session/undo/swap/shada.                           |
+| `~/.cache/nvim/`       | Compiled lua, treesitter parsers cache.            |
 
 ## Load order (what happens on startup)
 
@@ -102,10 +102,10 @@ truth in one place.
 
 ### AI is two plugins, not one
 
-- **llm.nvim** uses a *base / FIM* model for inline ghost-text
+- **llm.nvim** uses a _base / FIM_ model for inline ghost-text
   completions as you type. FIM = fill-in-middle, the model sees the
   prefix and suffix around the cursor.
-- **gen.nvim** uses an *instruct* model for chat-style refactor /
+- **gen.nvim** uses an _instruct_ model for chat-style refactor /
   review / explain commands you invoke explicitly.
 
 They're separate because the two model types use different prompt
@@ -116,20 +116,20 @@ directions.
 
 Single-letter `<leader>` prefixes are deliberately grouped:
 
-| Prefix | Owner | Why |
-|---|---|---|
-| `<leader>a` | AI | |
-| `<leader>b` | Buffers | |
-| `<leader>c` | Code (LSP code action / sig help) | |
-| `<leader>d` | Diagnostics | |
-| `<leader>f` | Find (telescope) **and** Format | (existing — collides intentionally; <leader>f waits for `f...` follow-up; if you press nothing, format fires after 300ms) |
-| `<leader>g` | Git | |
-| `<leader>h` | Harpoon | |
-| `<leader>r` | Rename | |
-| `<leader>s` | Splits | |
-| `<leader>t` | Tests | (terminal moved off this prefix on purpose) |
-| `<leader>\` | Terminals | (split off from tests to avoid `<leader>tf` collision) |
-| `<leader>x` | Trouble | |
+| Prefix      | Owner                             | Why                                                                                                                       |
+| ----------- | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `<leader>a` | AI                                |                                                                                                                           |
+| `<leader>b` | Buffers                           |                                                                                                                           |
+| `<leader>c` | Code (LSP code action / sig help) |                                                                                                                           |
+| `<leader>d` | Diagnostics                       |                                                                                                                           |
+| `<leader>f` | Find (telescope) **and** Format   | (existing — collides intentionally; <leader>f waits for `f...` follow-up; if you press nothing, format fires after 300ms) |
+| `<leader>g` | Git                               |                                                                                                                           |
+| `<leader>h` | Harpoon                           |                                                                                                                           |
+| `<leader>r` | Rename                            |                                                                                                                           |
+| `<leader>s` | Splits                            |                                                                                                                           |
+| `<leader>t` | Tests                             | (terminal moved off this prefix on purpose)                                                                               |
+| `<leader>\` | Terminals                         | (split off from tests to avoid `<leader>tf` collision)                                                                    |
+| `<leader>x` | Trouble                           |                                                                                                                           |
 
 When in doubt: just press `<leader>` and which-key shows you everything.
 
@@ -142,15 +142,15 @@ without disabling the cmp `<Tab>` mapping or you'll have a bad time.
 
 ## Where to make common changes
 
-| Want to… | Edit |
-|---|---|
-| Add a vim option (line numbers, scrolloff, …) | `lua/nicola/settings.lua` |
-| Add a global keymap | `lua/nicola/keymaps.lua` |
-| Install a new LSP server | `lua/nicola/plugins/mason.lua` **and** `lua/nicola/plugins/lspconfig.lua` |
-| Add a formatter for a new filetype | `lua/nicola/plugins/formatter.lua` |
-| Add a treesitter parser | `lua/nicola/plugins/treesitter.lua` |
-| Install a new plugin | create a new `lua/nicola/plugins/<name>.lua` |
-| Swap colorscheme | replace `lua/nicola/plugins/kanagawa.lua` |
-| Change AI model | `lua/nicola/plugins/ai.lua` (top of file) |
-| Add a test adapter | `lua/nicola/plugins/neotest.lua` (deps + adapters list) |
-| Tweak status line | `lua/nicola/plugins/lualine.lua` |
+| Want to…                                      | Edit                                                                      |
+| --------------------------------------------- | ------------------------------------------------------------------------- |
+| Add a vim option (line numbers, scrolloff, …) | `lua/nicola/settings.lua`                                                 |
+| Add a global keymap                           | `lua/nicola/keymaps.lua`                                                  |
+| Install a new LSP server                      | `lua/nicola/plugins/mason.lua` **and** `lua/nicola/plugins/lspconfig.lua` |
+| Add a formatter for a new filetype            | `lua/nicola/plugins/formatter.lua`                                        |
+| Add a treesitter parser                       | `lua/nicola/plugins/treesitter.lua`                                       |
+| Install a new plugin                          | create a new `lua/nicola/plugins/<name>.lua`                              |
+| Swap colorscheme                              | replace `lua/nicola/plugins/kanagawa.lua`                                 |
+| Change AI model                               | `lua/nicola/plugins/ai.lua` (top of file)                                 |
+| Add a test adapter                            | `lua/nicola/plugins/neotest.lua` (deps + adapters list)                   |
+| Tweak status line                             | `lua/nicola/plugins/lualine.lua`                                          |
